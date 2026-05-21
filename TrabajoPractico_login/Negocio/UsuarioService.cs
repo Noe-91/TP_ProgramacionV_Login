@@ -31,6 +31,15 @@ namespace TrabajoPractico_login.Negocio
             if (usuario.Contrasena != confirmar)
                 return "Las contraseñas no coinciden";
 
+            if (usuario.Contrasena.Length < 8)
+                return "La contraseña debe tener al menos 8 caracteres";
+
+            if (!usuario.Contrasena.Any(c => char.IsUpper(c)))
+                return "La contraseña debe contener al menos una letra mayúscula";
+
+            if (!usuario.Contrasena.Any(c => !char.IsLetterOrDigit(c)))
+                return "La contraseña debe contener al menos un carácter especial";
+
             if (repo.ExisteUsuario(usuario.NombreUsuario))
                 return "El usuario ya existe";
 
